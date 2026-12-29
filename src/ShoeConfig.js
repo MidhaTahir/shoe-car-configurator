@@ -7,7 +7,7 @@ import {
 import { HexColorPicker } from "react-colorful";
 import { proxy, useSnapshot } from "valtio";
 
-const state = proxy({
+export const state = proxy({
   current: null,
   items: {
     laces: "#ff3",
@@ -91,13 +91,16 @@ function Shoe({ ...props }) {
   );
 }
 
-function ColorPicker() {
+export function ColorPicker() {
   const snap = useSnapshot(state);
   return (
     <div>
       <HexColorPicker
         color={snap.items[snap.current]}
-        onChange={(color) => (state.items[state.current] = color)}
+        onChange={(color) => {
+          // nothing is selected until a part of the shoe is clicked
+          if (state.current) state.items[state.current] = color;
+        }}
       />
       <h1>{snap.current}</h1>
     </div>
